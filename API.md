@@ -6,6 +6,8 @@ Open `/dashboard` to inspect a snapshot of up to ten classic Stellar liquidity p
 
 The timestamp records when the application read the snapshot. An empty page means Horizon returned no pool records. A network mismatch, timeout, or invalid payload produces an unavailable state.
 
+Use the dashboard filter or the `asset` and `pairedWith` query parameters to find pools by reserve asset. Either field accepts `XLM`, `native`, or `CODE:ISSUER`. The issuer must be a valid Stellar account address. When both fields are provided, Horizon must return pools containing both assets.
+
 ## USD total value locked
 
 `GET /api/tvl` reports the current availability of the USD valuation metric. The response is HTTP 200 with this shape while a USD valuation provider is unavailable.
