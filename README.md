@@ -18,6 +18,7 @@ A read-only dashboard for inspecting classic Stellar liquidity pool reserves fro
 ## Overview
 
 - Inspect up to ten Stellar liquidity pools on testnet or mainnet, including raw reserve amounts, issued shares, and fees.
+- Filter the Horizon pool list by XLM, an issued asset (`CODE:ISSUER`), or a pair of assets.
 - See the network reported by Horizon and the time the application read the pool snapshot.
 - Export caller-supplied transactions as CSV, JSON, or tax CSV. Empty inputs produce an empty JSON array or CSV headers without transaction rows.
 
@@ -82,7 +83,7 @@ See the [contribution guide](CONTRIBUTING.md) and [open issues](https://github.c
 ## Roadmap
 
 - Add a USD valuation provider with provenance and freshness checks.
-- Add pagination or asset filters for Horizon liquidity pools.
+- Add pagination for Horizon liquidity pools.
 - Expand protocol coverage and historical analytics.
 
 ## License

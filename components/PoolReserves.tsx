@@ -1,6 +1,6 @@
 import type { PoolReserveSnapshot } from '@/lib/poolReserves';
 
-export function PoolReserves({ snapshot }: { snapshot: PoolReserveSnapshot }) {
+export function PoolReserves({ snapshot, filtered = false }: { snapshot: PoolReserveSnapshot; filtered?: boolean }) {
   return (
     <section className="p-6 border border-gray-300 rounded-lg bg-white shadow space-y-4">
       <h2 className="text-lg font-semibold text-gray-700">Liquidity pool reserves</h2>
@@ -13,7 +13,7 @@ export function PoolReserves({ snapshot }: { snapshot: PoolReserveSnapshot }) {
             <time dateTime={snapshot.observedAt}>{snapshot.observedAt}</time>
           </p>
           {snapshot.pools.length === 0 ? (
-            <p role="status">Horizon returned no pools for this page.</p>
+            <p role="status">{filtered ? 'No Horizon pools match the asset filter.' : 'Horizon returned no pools for this page.'}</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
